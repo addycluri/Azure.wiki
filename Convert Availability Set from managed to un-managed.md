@@ -17,7 +17,7 @@ The workflow of the script is summarized below.
 # Execution Steps 
 Follow the steps below to access `Convert-AVSetManagedToUnManaged` and execute the av-set conversion process. 
 
-* Goto my repo, download and import the Powershell Module locally using the instructions provided - [here](https://github.com/addycluri/Azure)
+* Download and import the Powershell Module locally using the instructions provided - [here](https://github.com/addycluri/Azure)
 
 * Check the script details using `Get-Help Convert-AVSetManagedToUnManaged -Full` before proceeding.
 

@@ -7,7 +7,7 @@ This wiki particularly focuses on the process of migrating **Availability sets w
 # Migration Steps
 Unlike other Azure resources, Migrating **Availability sets with virtual machines with managed disks** is not straightforward as the disks attached to the VM's must be converted from managed --> unmanaged like mentioned in the [Azure Resource Move VM Limitations](https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-group-move-resources#virtual-machines-limitations) only after which the av-set can be migrated. Below are the E2E guidance for migrating the av-set from subscription A to subscription B 
 
-* Goto my repo, download and import the Powershell Module locally using the instructions provided - [here](https://github.com/addycluri/Azure)
+* Download and import the Powershell Module locally using the instructions provided - [here](https://github.com/addycluri/Azure)
 
 * Open PowerShell and run `Get-Help Convert-AVSetManagedToUnManaged -Full` to get an understanding of how the function works and the input parameters required.
 

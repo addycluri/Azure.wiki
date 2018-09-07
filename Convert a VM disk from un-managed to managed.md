@@ -19,7 +19,7 @@ This script completes the disk conversion process and also recreates the VM with
 # Execution Steps 
 Follow the steps below to access `Convert-UnManagedDiskToManaged` and execute the disk conversion process. 
 
-* Goto my repo, download and import the Powershell Module locally using the instructions provided - [here](https://github.com/addycluri/Azure)
+* Download and import the Powershell Module locally using the instructions provided - [here](https://github.com/addycluri/Azure)
 
 * Check the script details using `Get-Help Convert-UnManagedDiskToManaged -Full` before proceeding.
 

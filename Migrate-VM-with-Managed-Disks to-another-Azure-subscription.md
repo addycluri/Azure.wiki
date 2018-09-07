@@ -7,7 +7,7 @@ This wiki particularly focuses on the process of migrating **Virtual machines wi
 # Migration Steps
 Unlike other Azure resources, Migrating **Virtual machines with the managed disks** is not straightforward as the disks attached to the VM's must first be converted from managed --> unmanaged like mentioned in the [Azure Resource Move VM Limitations](https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-group-move-resources#virtual-machines-limitations) only after which the VM  can be migrated. Below is  the E2E guidance for converting the disks and migrating the VM  from subscription A to subscription B 
 
-* Goto my repo, download and import the Powershell Module locally using the instructions provided - [here](https://github.com/addycluri/Azure)
+* Download and import the Powershell Module locally using the instructions provided - [here](https://github.com/addycluri/Azure)
 
 * Open PowerShell and run `Get-Help Convert-ManagedDiskToUnManaged -Full` to get an understanding of how the function works and the input parameters required.
 
