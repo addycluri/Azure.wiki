@@ -21,3 +21,8 @@ Unlike other Azure resources, Migrating **Availability sets with virtual machine
   * Ensure the powershell module downloaded from [here](https://github.com/addycluri/Azure) is imported into the current Powershell session
   * Login to the target azure account using `Connect-AzureRmAccount -TenantId "GUID" -SubscriptionId "GUID"` (this is where you migrated the av-set to)
   * Now convert the "un-managed Av-set" back to managed using the commmand - `Convert-AvSetUnManagedToManaged -AvailabilitySetName "MY-AVSet" -ResourceGroupName "MY-RG" -TenantId "GUID" -SubscriptionId "GUID"-verbose`. **Please be advised that this process requires VM's in the av-set to be turned off so plan accordingly**
+
+# References
+[Export VM disk mapping](https://github.com/addycluri/Azure/wiki/Export-VM-disk-mapping)
+[Convert Availability Set from managed to un managed](https://github.com/addycluri/Azure/wiki/Convert-Availability-Set-from-managed-to-un-managed)
+[Convert Availability Set from unmanaged to managed](https://github.com/addycluri/Azure/wiki/Convert-Availability-Set-from-un-managed-to-managed)

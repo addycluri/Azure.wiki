@@ -21,3 +21,6 @@ Unlike other Azure resources, Migrating **Virtual machines with the managed disk
   * Ensure the powershell module downloaded from [here](https://github.com/addycluri/Azure) is imported into the current Powershell session
   * Login to the target azure account using `Connect-AzureRmAccount -TenantId "GUID" -SubscriptionId "GUID"` (this is where you have migrated VMs to)
   * Now convert the un-managed disk back to managed using the commmand - `Convert-UnManagedToManaged -VMName "MY-VM" -ResourceGroupName "MY-RG" -TenantId "GUID" -SubscriptionId "GUID"-verbose`. **Please be advised that this process requires VM's in the av-set to be turned off so plan accordingly**
+
+# References
+[Export VM disk mapping](https://github.com/addycluri/Azure/wiki/Export-VM-disk-mapping)
