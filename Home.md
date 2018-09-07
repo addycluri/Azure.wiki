@@ -1,5 +1,3 @@
-# Welcome to the Azure wiki!
-
 ## Migrations
 * [Migrate VM with Managed Disks to another Azure subscription](https://github.com/addycluri/Azure/wiki/Migrate-VM-with-Managed-Disks-to-another-Azure-subscription)
 * [Migrate Availability Set to another Azure subscription](https://github.com/addycluri/Azure/wiki/Migrate-Availability-Set-to-another-Azure-subscription)
