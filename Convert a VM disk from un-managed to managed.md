@@ -1,14 +1,14 @@
 
-# Converting an unmanaged disk (blob vhd)  to a managed disk
-There can be many situations where you are required to convert a disk attached to a VM from un-managed-->managed. Some of the common reasons being:
+# Converting an Availability set from un-managed to managed
+Relative to  managed Vs unmanaged disks, VM Availabilty sets (av-set) are also classified into managed Vs unmanaged based on the type of disks attached to the VM's in those av-sets. Reference [link](https://docs.microsoft.com/en-us/powershell/module/azurerm.compute/new-azurermavailabilityset?view=azurermps-6.8.1)
 
-* Convert back to a managed disk post a disk/VM migration. Explained [here](https://github.com/addycluri/Azure/wiki/Migrate-VMs-with-Managed-Disks-to-another-Azure-subscription)
-* General upgrade of the disks (managed disks being the latest and recommended model)
+* Managed Availability set = All VM's in that av-set MUST have **managed disks only**
+* unmanaged Avalability set = All VM's in that av-set MUST have **unmanaged disks only** (blob VHD)
 
-This wiki particularly focuses on such a conversion process using a powershell script called `Convert-UnManagedDiskToManaged`. Upon successful completion, the disks attached to the VM will be converted to managed disks and the VM restored. **Please note that this process requires VM downtime somplan for it accordingly**
+The instructions in this wiki can be followed to help with the av-set conversion process using a powershell script called `Convert-AvSetUnManagedToManaged`. Upon successful completion, the disks attached the VM's will be converted from unmanaged to managed disks and the SKU for the av-set will be updated to managed/aligned as well **Please note that this process requires VM downtime somplan for it accordingly**
 
 # Conversion Workflow
-Unlike the generic steps, this script completes the disk conversion process and also recreates the VM with the latest converted disks in the same workflow which is summarized below.
+This script completes the disk conversion process and also recreates the VM with the latest converted disks as summarized below.
 
 * Get the current VMObject
 * Delete the current VM (does not destroy the current configuration and/or disks) to release the locks/Leases on the disks.
@@ -17,12 +17,12 @@ Unlike the generic steps, this script completes the disk conversion process and 
 * re-create the VM using VMobject  
 
 
-# Steps for disk conversion 
-Follow the steps below to access `Convert-UnManagedDiskToManaged` and execute the disk conversion process. 
+# Execution Steps 
+Follow the steps below to access `Convert-AvSetUnManagedToManaged` and execute the disk conversion process. 
 
 * Goto my repo, download and import the Powershell Module locally using the instructions provided - [here](https://github.com/addycluri/Azure)
 
-* Check the script details using `Get-Help Convert-UnManagedDiskToManaged -Full` before proceeding.
+* Check the script details using `Get-Help Convert-AvSetUnManagedToManaged -Full` before proceeding.
 
 * Open powershell and Login to your azure account using `Connect-AzureRmAccount -TenantId "GUID" -SubscriptionId "GUID"` (where the VMs with un-managed disks currently live)
 
@@ -35,6 +35,6 @@ Follow the steps below to access `Convert-UnManagedDiskToManaged` and execute th
 
 * **Before you proceed, please ensure that all application owners & stakeholders are updated since the VM in question will have doowntime till the script  execution is completed**
 
-* To start the disk conversion, in powershell execute `Convert-UnManagedDiskToManaged -TenantId GUID -SubscriptionId GUID -VMName $vmname -ResourceGroupName $rgname -verbose`
+* To start the disk conversion, in powershell execute `Convert-AvSetUnManagedToManaged -TenantId GUID -SubscriptionId GUID -VMName $vmname -ResourceGroupName $rgname -verbose`
 
 * *For any reason if there is an error, you can restore the VM using `New-AzureRmVm -VM $vmobject -ResourceGroupName $vmobject.ResourceGroupName -Location $vmobject.Location`*

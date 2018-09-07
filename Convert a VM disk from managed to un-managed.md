@@ -8,7 +8,7 @@ There can be many situations where you are required to convert a disk attached t
 This wiki particularly focuses on such a conversion process using a powershell script called `Convert-ManagedDiskToUnManaged`. Upon successful completion, the managed disks attached to the VM will be converted to un-managed disks (Blob VHD) and the VM restored. **Please note that this process requires VM downtime somplan for it accordingly**
 
 # Conversion Workflow
-Unlike the generic steps, this script completes the disk conversion process and also recreates the VM with the latest converted disks in the same workflow which is summarized below.
+This script completes the disk conversion process and also recreates the VM with the latest converted disks as summarized below.
 
 * Get the current VMObject
 * Delete the current VM (does not destroy the current configuration and/or disks) to release the locks/Leases on the disks.
@@ -18,7 +18,7 @@ Unlike the generic steps, this script completes the disk conversion process and 
 * re-create the VM using VMobject
 
 
-# Steps for disk conversion 
+# Execution Steps 
 Follow the steps below to access `Convert-ManagedDiskToUnManaged` and execute the disk conversion process. 
 
 * Goto my repo, download and import the Powershell Module locally using the instructions provided - [here](https://github.com/addycluri/Azure)
