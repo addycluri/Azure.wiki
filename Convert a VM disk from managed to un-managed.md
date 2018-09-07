@@ -1,5 +1,4 @@
 
-# Converting an azure managed disk to un-managed (blob VHD)
 There can be many situations where you are required to convert a disk attached to a VM from Managed-->unmanaged. Some of the common reasons being:
 
 * Migrate the VM (and all associated resources) to another Azure subscription. Explained [here](https://github.com/addycluri/Azure/wiki/Migrate-VMs-with-Managed-Disks-to-another-Azure-subscription)
@@ -28,8 +27,8 @@ Follow the steps below to access `Convert-ManagedDiskToUnManaged` and execute th
 * Open powershell and Login to your azure account using `Connect-AzureRmAccount -TenantId "GUID" -SubscriptionId "GUID"` (where the VMs with managed disks currently live)
 
 * As a best practice, i always recommend to save the existing VM object to help with restoring it to the original configuration just in case there was any error encountered with the script. Update the $variables first and paste them into powershell. 
-  * <$rgname = "your resource group name">
-  * <$vmname = "your VM name">
+  * `$rgname = "your resource group name"`
+  * `$vmname = "your VM name"`
   * Get the current VMobject using <$vmObject = Get-AzureRmVm -ResourceGroupName $rgname -Name $vmname>
   
 * We have the entire VM configuration saved to $vmobject so, we can now proceed with the disk conversion process

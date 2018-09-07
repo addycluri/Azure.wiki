@@ -1,11 +1,10 @@
 
-# Converting an Availability set from managed to un-managed
 Relative to  managed Vs unmanaged disks, VM Availabilty sets (av-set) are also classified into managed Vs unmanaged based on the type of disks attached to the VM's in those av-sets. Reference [link](https://docs.microsoft.com/en-us/powershell/module/azurerm.compute/new-azurermavailabilityset?view=azurermps-6.8.1)
 
 * Managed Availability set = All VM's in that av-set MUST have **managed disks only**
 * unmanaged Avalability set = All VM's in that av-set MUST have **unmanaged disks only** (blob VHD)
 
-The instructions in this wiki can be followed to help with the av-set conversion process using a powershell script called `Convert-AVSetManagedToUnManaged`. Upon successful completion, the disks attached the VM's will be converted to unmanaged disks aand the SKU for the av-set will be unmanaged as well **Please note that this process requires VM downtime somplan for it accordingly**
+The instructions in this wiki can be followed to help with the av-set conversion process using a powershell script called `Convert-AVSetManagedToUnManaged`. Upon successful completion, the disks attached the VM's will be converted to unmanaged disks aand the SKU for the av-set will be unmanaged as well **Please note that this process requires VM downtime so plan for it accordingly**
 
 # Conversion Workflow
 The workflow of the script is summarized below.
