@@ -8,6 +8,3 @@
 * [Convert Availability Set from managed to unmanaged](https://github.com/addycluri/Azure/wiki/Convert-Availability-Set-from-managed-to-unmanaged)
 * [Convert Availability Set from unmanaged to managed](https://github.com/addycluri/Azure/wiki/Convert-Availability-Set-from-unmanaged-to-managed)
 * [Export VM disk mapping](https://github.com/addycluri/Azure/wiki/Export-VM-disk-mapping)
-
-
-
