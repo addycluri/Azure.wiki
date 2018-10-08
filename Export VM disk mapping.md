@@ -27,4 +27,4 @@ Now you should be in a better position and take corrective actions to move the d
 
 * CD to location where you want the report to be saved (or the report will be saved to whichever location you are currently in)
 
-* Run the command - `Get-VMDiskMapping -RGName "MY-RG" -TenantId "GUID" -SubscriptionId "GUID"`
+* Run the command - `Get-VMDiskMapping -RGName "MY-RG"`

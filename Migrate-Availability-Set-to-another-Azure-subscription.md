@@ -13,14 +13,14 @@ Unlike other Azure resources, Migrating **Availability sets with virtual machine
 
 * Login to your source azure account using `Connect-AzureRmAccount -TenantId "GUID" -SubscriptionId "GUID"` (where the managed availability set(s) currently live)
 
-* Now convert the managed Av-set to un-managed using the commmand - `Convert-AvSetManagedToUnManaged -AvailabilitySetName "MY-AVSet" -ResourceGroupName "MY-RG" -TenantId "GUID" -SubscriptionId "GUID"-verbose`. **Please be advised that this process requires VM's in the av-set to be turned off so plan accordingly**
+* Now convert the managed Av-set to un-managed using the commmand - `Convert-AvSetManagedToUnManaged -AvailabilitySetName "MY-AVSet" -ResourceGroupName "MY-RG" -verbose`. **Please be advised that this process requires VM's in the av-set to be turned off so plan accordingly**
 
 * After the successful conversion, the av-set is now un-managed and will support Azure resource move functionality.Please follow the Resource Move steps described [here](https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-group-move-resources) and move the av-set to the target subscription.
 
 * After the av-set is successfully migrated to the target subscription, you can convert the av-set back to "managed" by following the steps below:
   * Ensure the powershell module downloaded from [here](https://github.com/addycluri/Azure) is imported into the current Powershell session
   * Login to the target azure account using `Connect-AzureRmAccount -TenantId "GUID" -SubscriptionId "GUID"` (this is where you migrated the av-set to)
-  * Now convert the "un-managed Av-set" back to managed using the commmand - `Convert-AvSetUnManagedToManaged -AvailabilitySetName "MY-AVSet" -ResourceGroupName "MY-RG" -TenantId "GUID" -SubscriptionId "GUID"-verbose`. **Please be advised that this process requires VM's in the av-set to be turned off so plan accordingly**
+  * Now convert the "un-managed Av-set" back to managed using the commmand - `Convert-AvSetUnManagedToManaged -AvailabilitySetName "MY-AVSet" -ResourceGroupName "MY-RG" -verbose`. **Please be advised that this process requires VM's in the av-set to be turned off so plan accordingly**
 
 # References
 [Export VM disk mapping](https://github.com/addycluri/Azure/wiki/Export-VM-disk-mapping)

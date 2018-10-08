@@ -25,7 +25,7 @@ Follow the steps below to access `Convert-AVSetUnManagedToManaged` and execute t
 
 * **Before you proceed, please ensure that all application owners & stakeholders are updated since the VM in question will have doowntime till the script  execution is completed**
 
-* To start the av-set conversion, in powershell execute `Convert-AVSetUnManagedToManaged -AvailabilitySetName "MY-AVSet" -ResourceGroupName "MY-RG" -TenantId GUID -SubscriptionId GUID -verbose`
+* To start the av-set conversion, in powershell execute `Convert-AVSetUnManagedToManaged -AvailabilitySetName "MY-AVSet" -ResourceGroupName "MY--verbose`
 
 
 # References

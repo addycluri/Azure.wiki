@@ -35,6 +35,6 @@ Follow the steps below to access `Convert-ManagedDiskToUnManaged` and execute th
 
 * **Before you proceed, please ensure that all application owners & stakeholders are updated since the VM in question will have doowntime till the script  execution is completed**
 
-* To start the disk conversion, in powershell execute `Convert-ManagedDiskToUnManaged -TenantId GUID -SubscriptionId GUID -VMName $vmname -ResourceGroupName $rgname -verbose`
+* To start the disk conversion, in powershell execute `Convert-ManagedDiskToUnManaged -VMName $vmname -ResourceGroupName $rgname -verbose`
 
 * *For any reason if there is an error, you can restore the VM using `New-AzureRmVm -VM $vmobject -ResourceGroupName $vmobject.ResourceGroupName -Location $vmobject.Location`*
